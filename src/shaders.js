@@ -117,23 +117,23 @@ export const BLACK_HOLE_FS = `
 
   float fbm2(vec2 p) {
     float v = 0.0;
-    float a = 0.52;
+    float a = 0.56;
     mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 3; i++) {
       v += a * noise2(p);
       p = rot * p * 2.07 + vec2(11.3, 7.1);
-      a *= 0.5;
+      a *= 0.48;
     }
     return v;
   }
 
   float fbm3(vec3 p) {
     float v = 0.0;
-    float a = 0.5;
-    for (int i = 0; i < 3; i++) {
+    float a = 0.62;
+    for (int i = 0; i < 2; i++) {
       v += a * noise3(p);
       p = p * 2.05 + vec3(13.1, 21.7, 9.3);
-      a *= 0.5;
+      a *= 0.45;
     }
     return v;
   }
@@ -227,8 +227,8 @@ export const BLACK_HOLE_FS = `
     // Subtle per-pixel jitter eliminates any micro step artifacts
     float jitter = hash12(gl_FragCoord.xy) * 0.06;
 
-    // 52 adaptive Schwarzschild curved-geodesic steps with EXACT equatorial disk intersection (low-GPU tuned)
-    for (int i = 0; i < 52; i++) {
+    // 32 adaptive Schwarzschild curved-geodesic steps (iGPU-tuned, exact equatorial disk crossing)
+    for (int i = 0; i < 32; i++) {
       float r = length(pos);
       minR = min(minR, r);
 
@@ -240,7 +240,7 @@ export const BLACK_HOLE_FS = `
         break;
       }
 
-      float stepLen = clamp(r * 0.088, 0.095, 1.05) * (1.0 + jitter * (i == 0 ? 1.0 : 0.0));
+      float stepLen = clamp(r * 0.135, 0.13, 1.55) * (1.0 + jitter * (i == 0 ? 1.0 : 0.0));
 
       // Schwarzschild light-deflection curvature
       vec3 toCenter = -pos / max(r, 0.001);

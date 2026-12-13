@@ -13,8 +13,9 @@ const container = document.getElementById('stage');
 const audio = new CosmicAudio();
 
 // === 1. RENDERER & HDR ACES FILMIC PIPELINE (GPU-friendly low-power) ===
+const RENDER_SCALE = 0.55;
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'low-power' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1));
+renderer.setPixelRatio(RENDER_SCALE);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.96;
@@ -143,7 +144,7 @@ pGeo.setAttribute('aMix', new THREE.BufferAttribute(pMix, 1));
 const particleUniforms = {
   uTime: { value: 0 },
   uSpin: { value: 1.0 },
-  uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1) },
+  uPixelRatio: { value: RENDER_SCALE },
   uHotCol: { value: curHot },
   uMidCol: { value: curMid },
   uCoolCol: { value: curCool }
@@ -513,7 +514,7 @@ window.addEventListener('resize', () => {
   composer.setSize(w, h);
   bloomPass.setSize(w, h);
   bhUniforms.uAspect.value = w / h;
-  particleUniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 1);
+  particleUniforms.uPixelRatio.value = RENDER_SCALE;
 });
 
 // Launch 2 graceful initial companion stars after brief beat so the cosmos feels alive!
@@ -531,7 +532,7 @@ const tNebA = new THREE.Vector3();
 const tNebB = new THREE.Vector3();
 const tJet = new THREE.Vector3();
 
-const FRAME_INTERVAL_MS = 1000 / 30;
+const FRAME_INTERVAL_MS = 1000 / 24;
 let simTime = 0;
 let last = performance.now();
 let lastRender = 0;
