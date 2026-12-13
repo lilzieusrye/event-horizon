@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVENT HORIZON // Three.js Relativistic Black Hole</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage"></div>
+
+  <header class="top-bar">
+    <div>
+      <h1 class="brand-title">EVENT HORIZON</h1>
+      <div id="brand-sub" class="brand-sub">GARGANTUA // RELATIVISTIC SIMULATION</div>
+    </div>
+    <div class="telemetry">
+      <div class="tel-item">MASS<strong id="tel-mass">10⁸ M☉</strong></div>
+      <div class="tel-item">ORBITING<strong id="tel-orbit">0</strong></div>
+      <div class="tel-item">TIDALLY TORN<strong id="tel-torn">0</strong></div>
+    </div>
+  </header>
+
+  <div id="hint-pill" class="hint-pill">DRAG TO ORBIT • SCROLL TO ZOOM • SPACE TO SLINGSHOT A STAR</div>
+
+  <div class="dock">
+    <div class="dock-group">
+      <button class="pill-btn pal-btn active" data-pal="0">GARGANTUA</button>
+      <button class="pill-btn pal-btn" data-pal="1">AETHER</button>
+      <button class="pill-btn pal-btn" data-pal="2">CRIMSON</button>
+      <button class="pill-btn pal-btn" data-pal="3">QUASAR</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="dock-group">
+      <button id="btn-launch" class="pill-btn primary">✦ LAUNCH [SPACE]</button>
+      <button id="btn-shower" class="pill-btn">☄ SWARM</button>
+      <button id="btn-jets" class="pill-btn">⚡ JETS [J]</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="slider-wrap">
+      <span>TIME</span>
+      <input id="slider-time" type="range" min="0.05" max="2.5" step="0.05" value="1.0" />
+      <span id="time-val">1.0x</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="dock-group">
+      <button id="btn-audio" class="pill-btn">SFX: OFF [M]</button>
+      <button id="btn-hide" class="pill-btn">ZEN [H]</button>
+    </div>
+  </div>
+
+  <button class="pill-btn zen-restore" onclick="document.body.classList.remove('zen-mode')">SHOW HUD [H]</button>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

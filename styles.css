@@ -1,0 +1,219 @@
+/* EVENT HORIZON // GARGANTUA — Ultra-Minimal Awwwards Frosted-Glass Interface */
+:root {
+  --accent: #ff9e3b;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020308;
+  color: #f3f5fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+#stage:active { cursor: grabbing; }
+
+/* Editorial Top Header */
+.top-bar {
+  position: fixed;
+  top: 24px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.35s ease;
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.42em;
+  color: rgba(255, 255, 255, 0.94);
+  margin: 0;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
+}
+
+.brand-sub {
+  margin-top: 6px;
+  font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.26em;
+  color: var(--accent);
+  transition: color 0.4s ease;
+}
+
+.telemetry {
+  display: flex;
+  gap: 18px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(6, 8, 16, 0.45);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.14em;
+  color: rgba(215, 225, 245, 0.72);
+  text-align: right;
+}
+
+.tel-item strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle fading interaction cue */
+.hint-pill {
+  position: fixed;
+  bottom: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.22em;
+  color: rgba(235, 242, 255, 0.72);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  z-index: 9;
+  transition: opacity 0.8s ease;
+  white-space: nowrap;
+}
+.hint-pill.faded { opacity: 0; }
+
+/* Bottom Floating Glassmorphic Control Dock — zero scrollbar, clean wrap */
+.dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  background: rgba(8, 10, 18, 0.66);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+  z-index: 10;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.dock-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.pill-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: rgba(235, 240, 255, 0.82);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.pill-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.pill-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.pill-btn.primary {
+  background: color-mix(in srgb, var(--accent) 22%, rgba(255,255,255,0.06));
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  color: #ffffff;
+}
+
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: rgba(220, 230, 248, 0.72);
+  letter-spacing: 0.1em;
+}
+
+.slider-wrap input[type="range"] {
+  width: 72px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#time-val {
+  min-width: 30px;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Zen 4K Wallpaper Mode ([H]) */
+body.zen-mode .top-bar,
+body.zen-mode .dock,
+body.zen-mode .hint-pill {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zen-restore {
+  position: fixed;
+  bottom: 18px;
+  right: 22px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 12;
+  transition: opacity 0.3s ease;
+}
+
+body.zen-mode .zen-restore {
+  opacity: 0.55;
+  pointer-events: auto;
+}
+body.zen-mode .zen-restore:hover { opacity: 1; }
+
+@media (max-width: 820px) {
+  .telemetry { display: none; }
+  .brand-title { font-size: 16px; letter-spacing: 0.3em; }
+}
