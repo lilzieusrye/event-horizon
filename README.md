@@ -1,5 +1,10 @@
 # EVENT HORIZON // GARGANTUA
 
+> **[▶ Launch Live Demo](https://lilzieusrye.github.io/event-horizon/)** · **[More Projects](https://lilzieusrye.github.io/)**
+
+![event-horizon preview](./preview.jpg)
+
+
 Interactive relativistic black hole simulation & N-body tidal disruption sandbox built with **Three.js (`0.170.0`)**, `OrbitControls`, `EffectComposer`, `UnrealBloomPass`, `ACESFilmicToneMapping`, and custom GLSL curved-geodesic raymarching shaders.
 
 ## Features
