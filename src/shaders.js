@@ -227,8 +227,8 @@ export const BLACK_HOLE_FS = `
     // Subtle per-pixel jitter eliminates any micro step artifacts
     float jitter = hash12(gl_FragCoord.xy) * 0.06;
 
-    // 96 adaptive Schwarzschild curved-geodesic steps with EXACT equatorial disk intersection!
-    for (int i = 0; i < 96; i++) {
+    // 52 adaptive Schwarzschild curved-geodesic steps with EXACT equatorial disk intersection (low-GPU tuned)
+    for (int i = 0; i < 52; i++) {
       float r = length(pos);
       minR = min(minR, r);
 
@@ -240,7 +240,7 @@ export const BLACK_HOLE_FS = `
         break;
       }
 
-      float stepLen = clamp(r * 0.058, 0.065, 0.78) * (1.0 + jitter * (i == 0 ? 1.0 : 0.0));
+      float stepLen = clamp(r * 0.088, 0.095, 1.05) * (1.0 + jitter * (i == 0 ? 1.0 : 0.0));
 
       // Schwarzschild light-deflection curvature
       vec3 toCenter = -pos / max(r, 0.001);

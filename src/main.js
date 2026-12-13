@@ -12,9 +12,9 @@ import { CosmicAudio } from './audio.js';
 const container = document.getElementById('stage');
 const audio = new CosmicAudio();
 
-// === 1. RENDERER & HDR ACES FILMIC PIPELINE ===
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+// === 1. RENDERER & HDR ACES FILMIC PIPELINE (GPU-friendly low-power) ===
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'low-power' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.96;
@@ -143,7 +143,7 @@ pGeo.setAttribute('aMix', new THREE.BufferAttribute(pMix, 1));
 const particleUniforms = {
   uTime: { value: 0 },
   uSpin: { value: 1.0 },
-  uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) },
+  uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1) },
   uHotCol: { value: curHot },
   uMidCol: { value: curMid },
   uCoolCol: { value: curCool }
@@ -513,7 +513,7 @@ window.addEventListener('resize', () => {
   composer.setSize(w, h);
   bloomPass.setSize(w, h);
   bhUniforms.uAspect.value = w / h;
-  particleUniforms.uPixelRatio.value = Math.min(window.devicePixelRatio, 2);
+  particleUniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 1);
 });
 
 // Launch 2 graceful initial companion stars after brief beat so the cosmos feels alive!
@@ -531,11 +531,20 @@ const tNebA = new THREE.Vector3();
 const tNebB = new THREE.Vector3();
 const tJet = new THREE.Vector3();
 
+const FRAME_INTERVAL_MS = 1000 / 30;
 let simTime = 0;
 let last = performance.now();
+let lastRender = 0;
 
 function animate(now) {
   requestAnimationFrame(animate);
+  if (document.hidden) {
+    last = now;
+    return;
+  }
+  if (now - lastRender < FRAME_INTERVAL_MS) return;
+  lastRender = now;
+
   const rawDt = Math.min((now - last) / 1000, 0.05);
   last = now;
   const dt = rawDt * timeScale;
